@@ -40,6 +40,9 @@ if (BAMBU_SOURCE_DIR AND EXISTS "${BAMBU_SOURCE_DIR}/src/libslic3r/Print.hpp"
         endif()
     endforeach()
 
+    set(Boost_USE_STATIC_LIBS ON)
+    find_package(Boost 1.83 REQUIRED COMPONENTS system filesystem thread log locale regex chrono atomic date_time iostreams)
+
     add_subdirectory("${BAMBU_SOURCE_DIR}" bambustudio EXCLUDE_FROM_ALL)
 
     target_compile_definitions(pocketslice PRIVATE POCKETSLICE_HAS_ENGINE=1)
